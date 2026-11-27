@@ -878,6 +878,7 @@
   "pc.breadcrumb.home": "首页",
   "pc.hero.title_a": "PhotoCraft ArtCraft",
   "pc.hero.title_b": "开源的 Photoshop 替代品",
+  "pc.hero.independence": "开源图像编辑器的独立指南，与 ArtCraft 团队或 Adobe 无隶属关系。",
   "pc.hero.sub": "原生 Rust 图像编辑器，支持图层、蒙版和真正的 PSD 文件。Mac、Windows、Linux 全平台免费，无需订阅。",
   "pc.hero.cta_editor": "免费在线编辑",
   "pc.hero.cta_download": "下载 PhotoCraft",

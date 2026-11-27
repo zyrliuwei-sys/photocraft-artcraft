@@ -24,7 +24,10 @@ export function PhotoCraftHero() {
               {m['pc.hero.title_b']()}
             </span>
           </h1>
-          <p className="text-muted-foreground mt-7 max-w-[34rem] text-lg leading-relaxed text-pretty">
+          <p className="text-muted-foreground mt-3 max-w-[34rem] text-sm leading-relaxed sm:text-base">
+            {m['pc.hero.independence']()}
+          </p>
+          <p className="text-muted-foreground mt-5 max-w-[34rem] text-lg leading-relaxed text-pretty">
             {m['pc.hero.sub']()}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

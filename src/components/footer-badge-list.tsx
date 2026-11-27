@@ -31,7 +31,7 @@ export function FooterBadgeList({
           <a
             href={badge.href}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener"
             className="flex h-12 items-center transition-opacity hover:opacity-80"
           >
             <img
