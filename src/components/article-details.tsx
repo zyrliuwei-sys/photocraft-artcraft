@@ -9,11 +9,13 @@ export function ArticleDetails({
   testsRunOn,
   appVersion,
   lastUpdated,
+  lastUpdatedLabel,
   labels,
 }: {
   testsRunOn?: TestsRunOn;
   appVersion?: string;
   lastUpdated?: string;
+  lastUpdatedLabel?: string;
   labels: {
     title: string;
     testsRunOn: string;
@@ -31,18 +33,29 @@ export function ArticleDetails({
   const items = [
     { label: labels.testsRunOn, value: environment },
     { label: labels.appVersion, value: clean(appVersion) },
-    { label: labels.lastUpdated, value: clean(lastUpdated) },
+    {
+      label: labels.lastUpdated,
+      value:
+        clean(lastUpdated) && (clean(lastUpdatedLabel) || clean(lastUpdated)),
+      dateTime: clean(lastUpdated),
+    },
   ].filter((item) => item.value);
   if (items.length === 0) return null;
   return (
     <dl
       aria-label={labels.title}
-      className="border-border mb-8 grid gap-3 rounded-[var(--radius)] border p-4 text-sm sm:grid-cols-3"
+      className={`border-border mb-8 grid gap-3 rounded-[var(--radius)] border p-4 text-sm ${items.length === 3 ? 'sm:grid-cols-3' : items.length === 2 ? 'sm:grid-cols-2' : 'grid-cols-1'}`}
     >
       {items.map((item) => (
         <div key={item.label}>
           <dt className="text-muted-foreground">{item.label}</dt>
-          <dd className="mt-1 font-medium">{item.value}</dd>
+          <dd className="mt-1 font-medium">
+            {item.dateTime ? (
+              <time dateTime={item.dateTime}>{item.value}</time>
+            ) : (
+              item.value
+            )}
+          </dd>
         </div>
       ))}
     </dl>

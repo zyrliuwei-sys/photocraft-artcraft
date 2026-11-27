@@ -86,7 +86,6 @@ export function PhotoCraftFeatures() {
           </p>
         </div>
         <div data-reveal className={cn(cell, 'md:col-span-4')}>
-          <div className="calibration-strip h-2" aria-hidden />
           <div className="p-7">
             <h3 className={title}>{m['pc.ft.5.title']()}</h3>
             <p className={desc}>{m['pc.ft.5.desc']()}</p>

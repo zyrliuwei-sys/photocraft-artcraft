@@ -440,7 +440,6 @@ export function VectorCraftCta() {
           <ArrowRight className="size-[18px]" />
         </Link>
       </div>
-      <div className="calibration-strip" aria-hidden />
     </section>
   );
 }

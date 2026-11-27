@@ -61,7 +61,6 @@ export function PhotoCraftHero() {
                 className="block h-auto w-full"
               />
             </picture>
-            <div className="calibration-strip" aria-hidden />
           </ShotFrame>
         </div>
       </div>

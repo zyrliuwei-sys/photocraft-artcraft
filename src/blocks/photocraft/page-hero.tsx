@@ -78,7 +78,6 @@ export function PageHero({
               fetchPriority="high"
               className="block h-auto w-full"
             />
-            <div className="calibration-strip" aria-hidden />
           </ShotFrame>
         </div>
       </div>

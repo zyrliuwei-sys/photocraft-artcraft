@@ -50,7 +50,6 @@ export function Footer() {
 
   return (
     <>
-      <div className="calibration-strip" aria-hidden />
       <SiteFooter
         tagline={m['pc.footer.tagline']()}
         columns={columns}
@@ -59,7 +58,10 @@ export function Footer() {
             <p className="text-muted-foreground mt-12 max-w-3xl text-xs leading-relaxed">
               {m['pc.footer.disclaimer']()}
             </p>
-            <FooterBadgeList className="mt-8" />
+            <FooterBadgeList
+              className="mt-8"
+              label={m['pc.footer.featured']()}
+            />
           </>
         }
       />

@@ -1,163 +1,165 @@
-PhotoCraft Guide — AdSense 修复验收记录
-验收日期：2026-11-27
+PhotoCraft Guide — 五组修改验收记录
+验收日期：2026-11-27（Asia/Shanghai）
 线上地址：https://photocraftartcraft.com
 Worker：photocraft-artcraft-ai
-部署版本：280efb14-b897-42a7-9bca-c1119d7e8130
+已发布版本：8b46af3e-510a-40b6-86e9-25f7ac881f31
+本记录替代此前将模板修订日视为文章正文更新日的记录。
 
-范围：仅执行本轮四组修改。没有新增网站内容页面、性能测试数据、测试截图或图片资产。
-作者署名：Independent developer（站主已确认）
-联系方式：support@photocraftartcraft.com（站主已确认可收信）
+一、恢复真实正文更新日期
+- 本轮 7 篇 MDX 文章正文逐字未改；发布日期未改。
+- 删除两处公共文章元数据中批量写入的 2026-11-27。
+- 未记录正文实质修订日时，dateModified 回退到该篇原始 datePublished：4 篇 2026-11-05，3 篇 2026-11-12。
+- 可见 Last updated 与 Article dateModified 共用 getPostModifiedAt；可见日期包在 time 标签中，其 datetime 与 dateModified 完全相同。
+- 不使用构建当天日期；数据库行的普通 updatedAt 也不作为正文修改证据。
+- 主要文件：src/content/posts/english-guides.ts、guides.ts、index.ts、server.ts；src/blocks/blog-post.tsx；src/routes/blog/$slug.tsx。
 
-一、去掉后台痕迹
-- 桌面和手机页头只保留品牌首页链接、GitHub 仓库外链和 Download；无登录按钮、后台入口或移动菜单。
-- 全站公开 HTML 没有登录、后台入口；Google One Tap 已从公共页面卸下。
-- 不再使用的账号、后台及设置页面由服务器返回 410，并附 noindex,nofollow。
-- 实际响应正文包含 H1 “Page retired” 和返回指南首页的链接，不是空白 200。
-- 主要文件：src/blocks/header.tsx、src/components/site-header.tsx、src/routes/__root.tsx、src/server.ts、账号路由及支持入口。
+二、桌面与手机导航
+- nav 源码内实际包含 5 个 a：Guides(/blog)、Install(/install-guide)、vs Photoshop(/photocraft-vs-photoshop)、VectorCraft(/vectorcraft)、FAQ(/#faq)。
+- 桌面断点为 1024px；低于此宽度显示移动菜单。无空 nav。
+- 真实浏览器检查：1024、1280、1440 下均显示五个栏目，无横向溢出；390 下菜单可展开并包含五个栏目。
+- 公网 1280、1440 下各栏目均可见；已实际点击 Install、Guides、FAQ，导航目标正确。
+- 当前栏目有 aria-current="page"，文章页归属 Guides；/#faq 实际激活 FAQ。锚点作为独立 hash 传给路由器。
+- 主要文件：src/blocks/header.tsx、src/components/site-header.tsx、src/core/i18n/navigation.tsx。
 
-二、编辑器处理：采用暂时撤下入口方案
-- 部署前真实 Chrome 无痕测试：加载约 7 秒仍显示 “Loading PhotoCraft…”，未达到 5 秒内出现可交互画布的标准。
-- 首页首屏和底部按钮均改为 Download，指向 /download。公开页面不再链接 /editor/。
-- /editor/ 返回 200，H1 为 “PhotoCraft Online Editor”，显示暂不可用说明和下载链接。
-- 实际正文：“The online editor is temporarily unavailable. Use the desktop download while browser loading is being reviewed.”
-- meta robots 和 X-Robots-Tag 均为 noindex,nofollow；sitemap 不含编辑器。
-- 加载调试文案、不可用页的广告脚本和 WASM 启动代码已移除。没有声称编辑器已通过加载标准。
-- 主要文件：public/editor/index.html、public/_headers、src/blocks/photocraft/hero.tsx、src/blocks/photocraft/review.tsx、messages/en.json。
+三、文章详情不留空格
+- 当前所有文章仅渲染 Last updated，grid-cols-1，宽屏为单列。
+- Tests run on、App version 没有填写，当前不渲染。
+- 列数由实际有值的字段数量决定；空字段、空白字符串不产生占位。
+- 组件渲染检查覆盖全空、单项、两项；未将组件测试输入写进文章。
+- 主要文件：src/components/article-details.tsx。
 
-三、品牌统一
-- 页头实际显示 PhotoCraft Guide；logo alt 实际为 PhotoCraft Guide logo。
-- 下载、页脚、文章图片说明和已有信息页面中的相关品牌措辞已统一。
-- 旧品牌、登录路径、后台回调、调试文案以及大写 Official 的源码检索结果均为 0。
-- 检索范围：src、messages、public、.env.example、wrangler.production.json。FAQ 中保留的小写 official 为否认/澄清语境。
-- 首页原 Title、H1、meta description 已和部署前 HTML 对比，保持不变。
-- 首页 FAQ 结构化数据的第三方声明与 early alpha 问答已和部署前输出对比，保持不变。
-- 主要文件：src/config/index.ts、.env.example、wrangler.production.json、messages/en.json、messages/zh.json，以及下列已有 MDX 文件。
+四、页脚与缺乏来源的体验结论
+- 页脚仅保留三个已打开验证的原有收录页，图片地址均实际返回 200：
+  https://productwing.com/product/photocraftartcraft
+  https://trustiner.com/product/photocraftartcraft
+  https://tinytoolhub.com/tool/photocraftartcraft
+- 三页实际显示 PhotoCraft ArtCraft 收录，并包含指向 https://photocraftartcraft.com/ 的网站链接。
+- 页脚为静态一行，没有复制徽章，没有跑马灯；实际 animationName 为 none。
+- 服务端 HTML 和公开配置接口均只输出这三个徽章，未修改生产数据库。
+- 删除未能逐句注明来源的 early testers / Our verdict 整段；没有替换成其他体验结论，也删除了其中未经本网站实测的内存描述。
+- 全部 calibration-strip 空 div 及其样式已删除。
+- 主要文件：src/components/footer-badge-list.tsx、src/features/footer-badges/defaults.ts、public.ts、src/blocks/footer.tsx、src/routes/__root.tsx、src/routes/api/config/public.ts、src/blocks/photocraft/review.tsx、pages.tsx、messages/en.json、messages/zh.json、src/styles/globals.css，及原有装饰条所在组件。
 
-四、文章的可验证信息与内链
-- 模板支持可选字段 tests_run_on（system/version/date）、app_version、updated_at，对应 Tests run on、App version、Last updated。
-- 未填值不会渲染；当前没有填入测试环境或 App version。空对象/空白值不产生测试声明。
-- 当前文章实际显示 Last updated：Nov 27, 2026，记录本次修订，不代表完成过应用测试。
-- 7 篇现有英文文章各含 2–3 条 Read next，按安装 → 首次编辑 → PSD 往返 → 大图 → 排错衔接。
-- About 首句实际为：“This is an independent third-party guide and is not affiliated with the ArtCraft team or Adobe.”
-- About 包含署名、邮件地址、手工维护方式；#author 是文章作者链接的目标。
-- 每篇文章实际输出 Article 结构化数据；author.name 为 Independent developer，author.url/@id 为 https://photocraftartcraft.com/about#author，含实际 datePublished/dateModified。
-- 文章正文只调整品牌相关用语，没有补写测试结果或新增文章正文。
-- 主要文件：src/components/article-details.tsx、src/config/editorial.ts、src/blocks/blog-post.tsx、src/routes/blog/$slug.tsx、src/content/posts/{index,server,guides,english-guides}.ts、src/content/pages/about.en.mdx。
+五、预留 How this was tested，由人工填
+- 新增可选文章元数据 testing：system、systemVersion、appVersion、date、tested[]、notTested[]。
+- 所有字段均未填入文章。当前整块不渲染。
+- 部分字段填写时仅渲染已提供的内容；不补“未测”、TBD、coming soon、版本号或示例结果。
+- 空值与部分字段渲染检查通过。
+- 指定的未实测声明、兼容性声明和图片图注逐字保留；没有补写实测正文。
+- 主要文件：src/components/article-testing.tsx、src/config/editorial.ts、src/content/posts/index.ts、server.ts、src/blocks/blog-post.tsx、messages/en.json、messages/zh.json。
 
-线上返回码
-200  https://photocraftartcraft.com/
-200  https://photocraftartcraft.com/download
-200  https://photocraftartcraft.com/install-guide
-200  https://photocraftartcraft.com/photocraft-vs-photoshop
-200  https://photocraftartcraft.com/vectorcraft
-200  https://photocraftartcraft.com/vectorcraft/online
-200  https://photocraftartcraft.com/vectorcraft-vs-illustrator
-200  https://photocraftartcraft.com/privacy-policy
-200  https://photocraftartcraft.com/terms-of-service
-200  https://photocraftartcraft.com/about
-200  https://photocraftartcraft.com/contact
-200  https://photocraftartcraft.com/blog
-200  https://photocraftartcraft.com/blog/artcraft-photoshop-guide
-200  https://photocraftartcraft.com/blog/how-to-install-photocraft
-200  https://photocraftartcraft.com/blog/artcraft-for-mac
-200  https://photocraftartcraft.com/blog/photocraft-windows-guide
-200  https://photocraftartcraft.com/blog/photocraft-psd-round-trip-checklist
-200  https://photocraftartcraft.com/blog/photocraft-large-image-workflow
-200  https://photocraftartcraft.com/blog/photocraft-installation-troubleshooting
-410  https://photocraftartcraft.com/sign-in
-410  https://photocraftartcraft.com/admin
-410  https://photocraftartcraft.com/admin/posts
-410  https://photocraftartcraft.com/sign-up
-410  https://photocraftartcraft.com/settings
-410  https://photocraftartcraft.com/reset-password
-200  https://photocraftartcraft.com/editor/（noindex，不在 sitemap）
-200  https://photocraftartcraft.com/sitemap.xml
-200  https://photocraftartcraft.com/ads.txt（原内容未修改）
+保留项验收
+- 站名 PhotoCraft Guide；没有登录或后台入口。
+- 旧登录、后台路由继续 410；响应有 Page retired 正文和 noindex。
+- /editor/ 继续 noindex，不进入 sitemap；首页主按钮继续 Download。
+- 首页 Title、H1、meta description 保持不变。
+- 首页 FAQ 结构化数据与本轮修改前逐项一致，含第三方声明和 early alpha。
+- ads.txt 原内容未改；下载版本和仓库统计快照未改。
+- 没有新增内容页、截图资产、性能数据、兼容性百分比、耗时、内存数字或版本号。
 
-文章元数据与 Read next 验收
-photocraft-psd-round-trip-checklist
+文章日期公网验收（dateModified = time.datetime；可见日期对应同一日）
+https://photocraftartcraft.com/blog/photocraft-psd-round-trip-checklist
   datePublished: 2026-11-12T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/photocraft-large-image-workflow, /blog/photocraft-installation-troubleshooting
-how-to-install-photocraft
+  dateModified: 2026-11-12T00:00:00.000Z
+  Last updated: Nov 12, 2026
+  time.datetime: 2026-11-12T00:00:00.000Z
+https://photocraftartcraft.com/blog/how-to-install-photocraft
   datePublished: 2026-11-05T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/artcraft-photoshop-guide, /blog/photocraft-psd-round-trip-checklist
-artcraft-for-mac
+  dateModified: 2026-11-05T00:00:00.000Z
+  Last updated: Nov 5, 2026
+  time.datetime: 2026-11-05T00:00:00.000Z
+https://photocraftartcraft.com/blog/artcraft-for-mac
   datePublished: 2026-11-05T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/how-to-install-photocraft, /blog/artcraft-photoshop-guide, /blog/photocraft-installation-troubleshooting
-photocraft-windows-guide
+  dateModified: 2026-11-05T00:00:00.000Z
+  Last updated: Nov 5, 2026
+  time.datetime: 2026-11-05T00:00:00.000Z
+https://photocraftartcraft.com/blog/photocraft-windows-guide
   datePublished: 2026-11-05T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/how-to-install-photocraft, /blog/artcraft-photoshop-guide, /blog/photocraft-installation-troubleshooting
-artcraft-photoshop-guide
+  dateModified: 2026-11-05T00:00:00.000Z
+  Last updated: Nov 5, 2026
+  time.datetime: 2026-11-05T00:00:00.000Z
+https://photocraftartcraft.com/blog/artcraft-photoshop-guide
   datePublished: 2026-11-05T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/photocraft-psd-round-trip-checklist, /blog/photocraft-large-image-workflow
-photocraft-large-image-workflow
+  dateModified: 2026-11-05T00:00:00.000Z
+  Last updated: Nov 5, 2026
+  time.datetime: 2026-11-05T00:00:00.000Z
+https://photocraftartcraft.com/blog/photocraft-large-image-workflow
   datePublished: 2026-11-12T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/photocraft-installation-troubleshooting, /blog/how-to-install-photocraft
-photocraft-installation-troubleshooting
+  dateModified: 2026-11-12T00:00:00.000Z
+  Last updated: Nov 12, 2026
+  time.datetime: 2026-11-12T00:00:00.000Z
+https://photocraftartcraft.com/blog/photocraft-installation-troubleshooting
   datePublished: 2026-11-12T00:00:00.000Z
-  dateModified: 2026-11-27
-  Read next: /blog/how-to-install-photocraft, /blog/artcraft-photoshop-guide
+  dateModified: 2026-11-12T00:00:00.000Z
+  Last updated: Nov 12, 2026
+  time.datetime: 2026-11-12T00:00:00.000Z
 
-验证结果
-- pnpm build：通过（保留既有下载版本与统计快照，不运行 GitHub 元数据刷新 prehook）。
+公网返回码
+200 https://photocraftartcraft.com/
+200 https://photocraftartcraft.com/download
+200 https://photocraftartcraft.com/install-guide
+200 https://photocraftartcraft.com/photocraft-vs-photoshop
+200 https://photocraftartcraft.com/vectorcraft
+200 https://photocraftartcraft.com/vectorcraft/online
+200 https://photocraftartcraft.com/vectorcraft-vs-illustrator
+200 https://photocraftartcraft.com/privacy-policy
+200 https://photocraftartcraft.com/terms-of-service
+200 https://photocraftartcraft.com/about
+200 https://photocraftartcraft.com/contact
+200 https://photocraftartcraft.com/blog
+200 https://photocraftartcraft.com/blog/artcraft-photoshop-guide
+200 https://photocraftartcraft.com/blog/how-to-install-photocraft
+200 https://photocraftartcraft.com/blog/artcraft-for-mac
+200 https://photocraftartcraft.com/blog/photocraft-windows-guide
+200 https://photocraftartcraft.com/blog/photocraft-psd-round-trip-checklist
+200 https://photocraftartcraft.com/blog/photocraft-large-image-workflow
+200 https://photocraftartcraft.com/blog/photocraft-installation-troubleshooting
+410 https://photocraftartcraft.com/sign-in
+410 https://photocraftartcraft.com/admin
+410 https://photocraftartcraft.com/admin/posts
+410 https://photocraftartcraft.com/sign-up
+410 https://photocraftartcraft.com/settings
+410 https://photocraftartcraft.com/reset-password
+200 https://photocraftartcraft.com/editor/（meta 与响应头均 noindex）
+200 https://photocraftartcraft.com/sitemap.xml（不含编辑器）
+200 https://photocraftartcraft.com/api/config/public（3 个徽章）
+200 https://photocraftartcraft.com/ads.txt（原内容）
+
+检查结果
+- pnpm build：通过。构建关闭 prehook，避免刷新本轮范围外的 GitHub 下载/统计快照。
 - pnpm exec tsc --noEmit：通过。
+- 可选字段渲染检查：通过；空区块隐藏，部分字段不补值。
 - security-scan --worktree：通过，无发现。
 - git diff --check：通过。
-- sitemap 中的 19 个公开页面：全部 HTTP 200，公开 HTML 无登录路径、后台回调、后台链接、旧品牌或编辑器入口。
-- 7 篇文章的 Article、作者链接、日期、Read next、空测试字段隐藏：通过。
-- 真实浏览器桌面/390px 手机页头：通过，无横向溢出。
-- 真实浏览器公网 About 与编辑器暂不可用页：通过。
-- ads.txt、下载版本及仓库统计快照未修改；没有执行数据库迁移。
+- sitemap 中 19 个公开页面均 200；7 篇文章的日期、单列详情、Read next、空测试区块、导航和静态徽章均通过源码检查。
+- 未执行数据库迁移或生产数据库写入；未创建 Git 提交。
 
-本轮变更文件（含删除的旧登录页；本报告不作为站内页面发布）
-- .env.example
+本轮变更文件
+- docs/adsense-review-2026-11-27.txt
 - messages/en.json
 - messages/zh.json
-- public/_headers
-- public/editor/index.html
 - src/blocks/blog-post.tsx
+- src/blocks/footer.tsx
 - src/blocks/header.tsx
 - src/blocks/photocraft/hero.tsx
+- src/blocks/photocraft/highlights.tsx
+- src/blocks/photocraft/page-hero.tsx
+- src/blocks/photocraft/pages.tsx
 - src/blocks/photocraft/review.tsx
-- src/blocks/support-widget.tsx
-- src/components/app-layout.tsx
+- src/blocks/vectorcraft/sections.tsx
 - src/components/article-details.tsx
-- src/components/google-one-tap.tsx
+- src/components/article-testing.tsx
+- src/components/footer-badge-list.tsx
 - src/components/site-header.tsx
 - src/config/editorial.ts
-- src/config/index.ts
-- src/config/pricing.ts
-- src/content/pages/about.en.mdx
-- src/content/pages/contact.en.mdx
-- src/content/pages/privacy-policy.en.mdx
-- src/content/pages/privacy-policy.zh.mdx
-- src/content/pages/terms-of-service.en.mdx
-- src/content/pages/terms-of-service.zh.mdx
-- src/content/posts/artcraft-for-mac.en.mdx
 - src/content/posts/english-guides.ts
 - src/content/posts/guides.ts
-- src/content/posts/how-to-install-photocraft.en.mdx
 - src/content/posts/index.ts
-- src/content/posts/photocraft-installation-troubleshooting.en.mdx
-- src/content/posts/photocraft-large-image-workflow.en.mdx
-- src/content/posts/photocraft-psd-round-trip-checklist.en.mdx
-- src/content/posts/photocraft-windows-guide.en.mdx
 - src/content/posts/server.ts
-- src/core/payment/waffo.ts
-- src/routes/(auth)/auth-callback.tsx
-- src/routes/(auth)/forgot-password.tsx
-- src/routes/(auth)/redeem-invite.tsx
-- src/routes/(auth)/reset-password.tsx
-- src/routes/(auth)/sign-in.tsx
-- src/routes/(auth)/sign-up.tsx
-- src/routes/(auth)/verify-email.tsx
+- src/core/i18n/navigation.tsx
+- src/features/footer-badges/defaults.ts
+- src/features/footer-badges/public.ts
 - src/routes/__root.tsx
+- src/routes/api/config/public.ts
 - src/routes/blog/$slug.tsx
-- src/server.ts
-- wrangler.production.json
+- src/styles/globals.css

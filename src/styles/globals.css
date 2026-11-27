@@ -183,37 +183,7 @@
       transform: translate3d(4%, 6%, 0) scale(1.08);
     }
   }
-  @keyframes badge-marquee {
-    from {
-      transform: translate3d(-50%, 0, 0);
-    }
-    to {
-      transform: translate3d(0, 0, 0);
-    }
-  }
-  .badge-marquee {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 6%,
-      #000 94%,
-      transparent
-    );
-  }
-  .badge-marquee-track {
-    animation: badge-marquee var(--badge-marquee-duration, 60s) linear infinite;
-  }
-  .badge-marquee:hover .badge-marquee-track,
-  .badge-marquee:focus-within .badge-marquee-track {
-    animation-play-state: paused;
-  }
   @media (prefers-reduced-motion: reduce) {
-    .badge-marquee {
-      overflow-x: auto;
-    }
-    .badge-marquee-track {
-      animation: none !important;
-    }
     .animate-drift-a,
     .animate-drift-b,
     .animate-drift-c {
@@ -235,23 +205,6 @@
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-  /* Signature: a colour-calibration strip (C M Y K, R G B, 18% grey). */
-  .calibration-strip {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    height: 6px;
-    background: linear-gradient(
-      90deg,
-      #00a3e0 0 12.5%,
-      #d6007e 12.5% 25%,
-      #ffd400 25% 37.5%,
-      #1d1d1f 37.5% 50%,
-      #e2231a 50% 62.5%,
-      #2fa84f 62.5% 75%,
-      #2459d6 75% 87.5%,
-      #777779 87.5% 100%
-    );
   }
   .reveal {
     opacity: 0;

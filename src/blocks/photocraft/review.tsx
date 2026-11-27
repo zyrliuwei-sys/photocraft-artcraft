@@ -1,4 +1,4 @@
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import { shotSrc } from '@/config/photocraft';
@@ -8,90 +8,6 @@ import type { Locale } from '@/paraglide/runtime.js';
 import { Section, SectionHeading } from '@/components/editorial-section';
 
 import { btnPrimary } from './shared';
-
-export function PhotoCraftReview() {
-  const notes = [
-    [m['pc.rv.1.title'](), m['pc.rv.1.desc']()],
-    [m['pc.rv.2.title'](), m['pc.rv.2.desc']()],
-    [m['pc.rv.3.title'](), m['pc.rv.3.desc']()],
-    [m['pc.rv.4.title'](), m['pc.rv.4.desc']()],
-  ];
-  const lists = [
-    {
-      title: m['pc.rv.pros'](),
-      Icon: Plus,
-      good: true,
-      items: [
-        m['pc.rv.pros.1'](),
-        m['pc.rv.pros.2'](),
-        m['pc.rv.pros.3'](),
-        m['pc.rv.pros.4'](),
-      ],
-    },
-    {
-      title: m['pc.rv.cons'](),
-      Icon: Minus,
-      good: false,
-      items: [
-        m['pc.rv.cons.1'](),
-        m['pc.rv.cons.2'](),
-        m['pc.rv.cons.3'](),
-        m['pc.rv.cons.4'](),
-      ],
-    },
-  ];
-
-  return (
-    <Section id="review" className="bg-secondary/60">
-      <SectionHeading title={m['pc.rv.title']()} sub={m['pc.rv.sub']()} />
-
-      <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <figure className="lg:col-span-6">
-          <blockquote className="font-display max-w-[30ch] text-xl leading-[1.4] font-semibold text-pretty sm:text-2xl">
-            {m['pc.rv.verdict']()}
-          </blockquote>
-          <figcaption className="text-brand mt-6 text-sm font-semibold">
-            {m['pc.rv.verdict_by']()}
-          </figcaption>
-        </figure>
-        <dl className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-6">
-          {notes.map(([t, d]) => (
-            <div key={t} data-reveal>
-              <dt className="font-display text-lg font-bold">{t}</dt>
-              <dd className="text-muted-foreground mt-2 leading-relaxed">
-                {d}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <div className="border-border mt-16 grid grid-cols-1 gap-10 border-t pt-12 md:grid-cols-2 md:gap-16">
-        {lists.map(({ title, Icon, good, items }) => (
-          <div key={title}>
-            <h3 className="font-semibold">{title}</h3>
-            <ul className="mt-4 space-y-3">
-              {items.map((t) => (
-                <li key={t} className="flex gap-3 leading-relaxed">
-                  <Icon
-                    className={cn(
-                      'mt-1 size-4 shrink-0',
-                      good ? 'text-brand' : 'text-muted-foreground'
-                    )}
-                  />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <p className="text-muted-foreground mt-12 text-xs">
-        {m['pc.rv.sources']()}
-      </p>
-    </Section>
-  );
-}
 
 const FAQ_KEYS = [
   [m['pc.faq.1.q'], m['pc.faq.1.a']],
@@ -169,7 +85,6 @@ export function PhotoCraftCta() {
           <ArrowRight className="size-[18px]" />
         </Link>
       </div>
-      <div className="calibration-strip" aria-hidden />
     </section>
   );
 }

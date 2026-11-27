@@ -58,7 +58,6 @@ export function getGuideMeta(slug: GuideSlug, locale: Locale) {
     image_alt: text.alt({}, { locale }),
     image_caption: m['guides.screenshot_caption']({}, { locale }),
     created_at: '2026-11-05T08:00:00+08:00',
-    updated_at: '2026-11-27',
   };
 }
 

@@ -30,6 +30,8 @@ import { Toaster } from '@/components/ui/sonner';
 import '@/styles/fonts.css';
 import '@/styles/globals.css';
 
+import { getPublicFooterBadges } from '@/features/footer-badges/public';
+
 // Analytics IDs live in the DB config (1h-cached service). Fetched via a
 // server function so drizzle/db code never reaches the client bundle.
 const getAnalyticsConfigs = createServerFn().handler(async () => {
@@ -44,7 +46,7 @@ const getAnalyticsConfigs = createServerFn().handler(async () => {
     }),
   ]);
   return {
-    footerBadges: storedFooterBadges ?? null,
+    footerBadges: JSON.stringify(getPublicFooterBadges(storedFooterBadges)),
     gaId: configs.google_analytics_id?.trim() || '',
     plausibleDomain: configs.plausible_domain?.trim() || '',
     plausibleSrc: configs.plausible_src?.trim() || '',

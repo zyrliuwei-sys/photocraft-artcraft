@@ -8,10 +8,12 @@ import type { Locale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { ArticleDetails } from '@/components/article-details';
+import { ArticleTesting } from '@/components/article-testing';
 import { MarkdownContent } from '@/components/markdown-content';
 import { mdxComponents } from '@/components/mdx-components';
 import {
   formatPostDate,
+  getPostModifiedAt,
   loadLocalPost,
   type BlogPostDetail,
 } from '@/content/posts';
@@ -28,6 +30,7 @@ export function BlogPost({
   // raw markdown through MarkdownContent.
   const LocalContent =
     post.source === 'local' ? loadLocalPost(post.slug, locale)?.default : null;
+  const modifiedAt = getPostModifiedAt(post);
 
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col">
@@ -66,16 +69,25 @@ export function BlogPost({
           <ArticleDetails
             testsRunOn={post.testsRunOn}
             appVersion={post.appVersion}
-            lastUpdated={
-              post.updatedAt
-                ? formatPostDate(post.updatedAt, locale)
-                : undefined
-            }
+            lastUpdated={modifiedAt}
+            lastUpdatedLabel={formatPostDate(modifiedAt, locale)}
             labels={{
               title: m['guides.article_details'](),
               testsRunOn: m['guides.tests_run_on'](),
               appVersion: m['guides.app_version'](),
               lastUpdated: m['guides.last_updated'](),
+            }}
+          />
+
+          <ArticleTesting
+            notes={post.testing}
+            labels={{
+              title: m['guides.testing.title'](),
+              environment: m['guides.testing.environment'](),
+              appVersion: m['guides.app_version'](),
+              date: m['guides.testing.date'](),
+              tested: m['guides.testing.tested'](),
+              notTested: m['guides.testing.not_tested'](),
             }}
           />
 

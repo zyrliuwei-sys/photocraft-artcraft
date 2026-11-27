@@ -20,15 +20,26 @@ type LinkProps = Omit<ComponentProps<'a'>, 'href'> & {
   href: string;
   locale?: string; // kept for API compatibility; only English is enabled
   prefetch?: boolean | string;
+  activeOptions?: { exact?: boolean; includeHash?: boolean };
   children?: ReactNode;
 };
 
-export function Link({ href, locale, prefetch, ...rest }: LinkProps) {
+export function Link({
+  href,
+  locale,
+  prefetch,
+  activeOptions,
+  ...rest
+}: LinkProps) {
   if (/^(https?:|mailto:|tel:|#)/.test(href) || isEnglishOnlyPath(href)) {
     return <a href={href} {...rest} />;
   }
   const Comp = RouterLink as any;
-  return <Comp to={href} {...rest} />;
+  // The router matches the path and fragment separately for current links.
+  const hashIndex = href.indexOf('#');
+  const to = hashIndex === -1 ? href : href.slice(0, hashIndex);
+  const hash = hashIndex === -1 ? undefined : href.slice(hashIndex + 1);
+  return <Comp to={to} hash={hash} activeOptions={activeOptions} {...rest} />;
 }
 
 export function usePathname(): string {

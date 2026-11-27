@@ -12,6 +12,7 @@ import {
   type Locale,
 } from '@/paraglide/runtime.js';
 import { BlogPost } from '@/blocks/blog-post';
+import { getPostModifiedAt } from '@/content/posts';
 import { getBlogPostFn } from '@/content/posts/server';
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -91,7 +92,7 @@ export const Route = createFileRoute('/blog/$slug')({
                 headline: post.title,
                 description: post.description,
                 datePublished: post.createdAt,
-                dateModified: post.updatedAt ?? post.createdAt,
+                dateModified: getPostModifiedAt(post),
                 inLanguage: locale,
                 mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
                 url: canonical,

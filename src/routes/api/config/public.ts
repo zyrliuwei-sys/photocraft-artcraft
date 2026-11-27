@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { getPublicFooterBadges } from '@/features/footer-badges/public';
 
 import { filterPublicConfigs, getAllConfigs } from '@/modules/config/service';
 import { getStoredFooterBadges } from '@/modules/footer-badges/service';
@@ -54,9 +55,10 @@ async function GET({ request }: { request: Request }) {
     getStoredFooterBadges(),
   ]);
   const result = filterPublicConfigs(configs, publicKeys);
-  // Read uncached so a saved badge list shows up on every instance at once.
-  if (storedFooterBadges === undefined) delete result.footer_badges;
-  else result.footer_badges = storedFooterBadges;
+  // Only verified listings are exposed in public HTML or client config.
+  result.footer_badges = JSON.stringify(
+    getPublicFooterBadges(storedFooterBadges)
+  );
   const emailConfigured = isEmailSendingConfigured(configs);
   result.password_reset_enabled =
     configs.email_auth_enabled !== 'false' && emailConfigured

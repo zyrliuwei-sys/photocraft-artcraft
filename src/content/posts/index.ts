@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 
+import type { ArticleTestNotes } from '@/config/editorial';
 import { isEnglishOnlyPath } from '@/config/english-content';
 import { baseLocale } from '@/paraglide/runtime.js';
 
@@ -20,9 +21,11 @@ export type BlogPostMeta = {
   title: string;
   description: string;
   created_at: string;
+  /** Last substantive body edit. Omit when the body is unchanged since publication. */
   updated_at?: string;
   app_version?: string;
   tests_run_on?: { system: string; version: string; date: string };
+  testing?: ArticleTestNotes;
   author_name?: string;
   author_image?: string;
   image?: string;
@@ -51,6 +54,7 @@ export type BlogPost = {
 export type BlogPostDetail = BlogPost & {
   appVersion?: string;
   testsRunOn?: { system: string; version: string; date: string };
+  testing?: ArticleTestNotes;
   imageAlt?: string;
   imageCaption?: string;
   /** Raw markdown — set for database posts */
@@ -127,4 +131,9 @@ export function formatPostDate(dateIso: string, locale: string): string {
     month: locale === 'zh' ? 'long' : 'short',
     day: 'numeric',
   }).format(new Date(dateIso));
+}
+
+/** Visible date and Article dateModified share this recorded editorial date. */
+export function getPostModifiedAt(post: BlogPost): string {
+  return post.updatedAt ?? post.createdAt;
 }

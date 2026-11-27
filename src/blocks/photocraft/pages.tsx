@@ -16,7 +16,7 @@ import {
 } from './highlights';
 import { PhotoCraftInstall } from './install';
 import { PageHero } from './page-hero';
-import { PhotoCraftCta, PhotoCraftFaq, PhotoCraftReview } from './review';
+import { PhotoCraftCta, PhotoCraftFaq } from './review';
 
 function Shell({ children }: { children: ReactNode }) {
   useReveal();
@@ -41,7 +41,6 @@ export function PhotoCraftHomePage() {
       <PhotoCraftDownload />
       <PhotoCraftInstall />
       <PhotoCraftCompare />
-      <PhotoCraftReview />
       <PhotoCraftGuides />
       <PhotoCraftFaq />
       <PhotoCraftCta />
@@ -94,7 +93,6 @@ export function PhotoCraftComparePage() {
         shotAlt={m['pc.shots.filters']()}
       />
       <PhotoCraftCompare heading={false} />
-      <PhotoCraftReview />
       <PhotoCraftScreenshots />
       <PhotoCraftCta />
     </Shell>

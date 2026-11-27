@@ -5,6 +5,13 @@ import { SiteHeader } from '@/components/site-header';
 export function Header() {
   return (
     <SiteHeader
+      navLinks={[
+        { href: '/blog', label: m['guides.nav'](), exact: false },
+        { href: '/install-guide', label: m['pc.nav.install']() },
+        { href: '/photocraft-vs-photoshop', label: m['pc.nav.compare']() },
+        { href: '/vectorcraft', label: 'VectorCraft' },
+        { href: '/#faq', label: m['pc.nav.faq']() },
+      ]}
       logoAlt={m['pc.logo_alt']()}
       cta={{ href: '/download', label: m['pc.nav.download']() }}
       repository={{
