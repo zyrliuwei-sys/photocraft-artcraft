@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { cn } from '@/lib/utils';
+import { GitHubIcon } from '@/components/brand-icons';
 import { buttonVariants } from '@/components/ui/button';
 
 export interface NavLink {
@@ -20,13 +21,13 @@ export function SiteHeader({
   navLinks,
   logoAlt,
   cta,
-  account,
+  repository,
   labels,
 }: {
   navLinks?: NavLink[];
   logoAlt: string;
   cta?: { href: string; label: string };
-  account?: ReactNode;
+  repository?: { href: string; label: string };
   labels: { navigation: string; openMenu: string; closeMenu: string };
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -77,35 +78,48 @@ export function SiteHeader({
           )}
         </nav>
 
-        {/* Account access stays visible on phones as well as desktop. */}
+        {/* Public actions stay visible on phones as well as desktop. */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {account}
+          {repository && (
+            <a
+              href={repository.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={repository.label}
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'min-h-10 gap-2 px-3'
+              )}
+            >
+              <GitHubIcon className="size-4" />
+              <span className="hidden sm:inline">{repository.label}</span>
+            </a>
+          )}
           {cta && (
             <Link
               href={cta.href}
-              className={cn(
-                buttonVariants(),
-                'hidden min-h-10 gap-1.5 sm:inline-flex'
-              )}
+              className={cn(buttonVariants(), 'min-h-10 gap-1.5')}
             >
               {cta.label}
               <ArrowRight className="size-4" />
             </Link>
           )}
           {/* Mobile toggle */}
-          <button
-            className="flex size-10 items-center justify-center min-[1440px]:hidden"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? labels.closeMenu : labels.openMenu}
-            aria-expanded={mobileOpen}
-            aria-controls="site-mobile-menu"
-          >
-            {mobileOpen ? (
-              <X className="size-5" />
-            ) : (
-              <Menu className="size-5" />
-            )}
-          </button>
+          {!!navLinks?.length && (
+            <button
+              className="flex size-10 items-center justify-center min-[1440px]:hidden"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? labels.closeMenu : labels.openMenu}
+              aria-expanded={mobileOpen}
+              aria-controls="site-mobile-menu"
+            >
+              {mobileOpen ? (
+                <X className="size-5" />
+              ) : (
+                <Menu className="size-5" />
+              )}
+            </button>
+          )}
         </div>
       </div>
 

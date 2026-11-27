@@ -1,28 +1,36 @@
+import { SITE_AUTHOR } from '@/config/editorial';
+
 export const meta = {
-  title: 'About PhotoCraft ArtCraft — Who Runs This Site',
+  title: 'About PhotoCraft Guide — Who Runs This Site',
   description:
-    'Who maintains this independent PhotoCraft guide, how its articles are prepared, and how to request a correction.',
-  updated_at: '2026-11-12',
+    'This is an independent third-party guide and is not affiliated with the ArtCraft team or Adobe. Meet the maintainer and review the editorial approach.',
+  updated_at: '2026-11-27',
 };
 
-## What this site does
+This is an independent third-party guide and is not affiliated with the ArtCraft team or Adobe. PhotoCraft Guide explains PhotoCraft, the open-source image editor in the ArtCraft suite, and helps readers find project release links, choose an installation package, and understand editing workflows. It is not endorsed by the PhotoCraft or ArtCraft developers.
 
-PhotoCraft ArtCraft is an English-language guide to PhotoCraft, the open-source image editor in the ArtCraft suite. This site helps readers understand the editor, find official downloads, install an appropriate build, and plan everyday editing tasks. We also explain how PhotoCraft relates to other ArtCraft applications, including VectorCraft, so readers can choose a tool for their work.
+<h2 id="author">Author and contact</h2>
 
-Our audience includes people trying an open-source editor for the first time and people checking whether an existing workflow can move between applications. The guides focus on practical questions: choosing a platform package, keeping original documents safe, checking PSD compatibility, and identifying useful information when something goes wrong. Desktop download links lead directly to the project's official GitHub releases. We do not host installers or distribute modified desktop packages.
+<p>
+  Public byline: <strong>{SITE_AUTHOR.name}</strong>.
+</p>
 
-## Who maintains it
+This website is maintained by an independent developer. The maintainer selects topics, reviews explanations and links, and handles corrections about this website. No additional team members, employment history, or professional credentials are claimed here.
 
-This website is maintained by an independent developer. The maintainer is responsible for selecting topics, preparing the site's explanations, reviewing links, and handling messages about the website. No additional team members, professional credentials, or employment history are claimed here. You can reach the maintainer through the email address on our [Contact page](/contact).
+<p>
+  Contact: <a href={`mailto:${SITE_AUTHOR.email}`}>{SITE_AUTHOR.email}</a>.
+</p>
 
-## How the content is prepared
+For a correction, include the page URL and the passage or link that needs attention. The [Contact page](/contact) explains how to send a useful report and distinguishes website questions from software bug reports.
 
-Content is manually curated from official documentation, GitHub release notes, and practical usage checks; it is not an automatically scraped feed. Articles link to primary sources so readers can distinguish a project's documented behavior from this site's guidance. When a procedure is offered for readers to reproduce, it is described as a procedure, rather than presented as a completed test.
+## How content is updated
 
-Measured claims require an actual recorded test and enough context to interpret it. We do not invent benchmark results, compatibility percentages, or device-specific timings. Where no measurements are available, an article explains what to inspect and record instead. Software changes quickly, so check the release referenced by an article and the current official notes before relying on a feature for important work. Please report a broken link, unclear instruction, or outdated claim so it can be reviewed.
+Articles are maintained by hand using project documentation, GitHub release notes, and reader corrections. A described procedure is not presented as a completed test. Test environment and application-version fields are shown only when information has actually been supplied for that article; an empty field does not become a claim about testing.
 
-## Independence and corrections
+The publication date identifies when an article was published. A last-updated date records a subsequent revision. Download metadata is kept separate from article testing notes, so a newer release link does not imply that an older article was retested with that release.
 
-This site is an independent third-party guide. It is not affiliated with the official ArtCraft or PhotoCraft projects or their development teams, and it is not endorsed by them. Product names and trademarks belong to their respective owners.
+## Scope of this guide
 
-Questions about this website and editorial corrections belong with the maintainer through [Contact](/contact). Software bug reports are best directed to the [official PhotoCraft repository](https://github.com/storytold/photocraft), with the application version and a reproducible example. Our [Privacy Policy](/privacy-policy) explains how site-related information and messages are handled.
+The guides cover installation, first edits, PSD compatibility checks, large-image workflows, and troubleshooting. Readers should keep original documents and check the project release notes before relying on a feature for important work. We do not invent benchmark results, device-specific timings, compatibility percentages, or screenshots of tests that were not performed.
+
+Desktop download links point to the project's releases on GitHub. This site does not host desktop installers or modified installer packages. Product names and trademarks belong to their respective owners. The [Privacy Policy](/privacy-policy) explains how website information and messages are handled.

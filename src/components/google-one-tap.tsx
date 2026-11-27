@@ -54,7 +54,7 @@ export function GoogleOneTap() {
         callbackURL: currentPathWithQuery('/'),
         onPromptNotification: () => {
           // Silently ignore dismissals / FedCM hiccups — the user can still
-          // sign in via the normal /sign-in page.
+          // sign in via the normal account page.
         },
       })
       .catch(() => {

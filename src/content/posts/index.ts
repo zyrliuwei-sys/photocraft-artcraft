@@ -20,6 +20,9 @@ export type BlogPostMeta = {
   title: string;
   description: string;
   created_at: string;
+  updated_at?: string;
+  app_version?: string;
+  tests_run_on?: { system: string; version: string; date: string };
   author_name?: string;
   author_image?: string;
   image?: string;
@@ -39,12 +42,15 @@ export type BlogPost = {
   image?: string;
   /** ISO date string — serializable across loader/server-fn boundaries */
   createdAt: string;
+  updatedAt?: string;
   authorName?: string;
   authorImage?: string;
   source: 'local' | 'db';
 };
 
 export type BlogPostDetail = BlogPost & {
+  appVersion?: string;
+  testsRunOn?: { system: string; version: string; date: string };
   imageAlt?: string;
   imageCaption?: string;
   /** Raw markdown — set for database posts */
@@ -79,6 +85,7 @@ function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
     description: meta.description,
     image: meta.image,
     createdAt: new Date(meta.created_at).toISOString(),
+    updatedAt: meta.updated_at,
     authorName: meta.author_name,
     authorImage: meta.author_image,
     source: 'local',
@@ -115,6 +122,7 @@ export function mergePosts(
 
 export function formatPostDate(dateIso: string, locale: string): string {
   return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
+    timeZone: 'UTC',
     year: 'numeric',
     month: locale === 'zh' ? 'long' : 'short',
     day: 'numeric',

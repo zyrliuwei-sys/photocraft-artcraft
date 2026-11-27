@@ -22,6 +22,8 @@
 
 /editor/
   Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
 
 /editor/index.html
   Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow

@@ -30,7 +30,7 @@ export type PricingProduct = {
 };
 
 /**
- * Product catalog. Empty: PhotoCraft ArtCraft AI is a free guide site with
+ * Product catalog. Empty: PhotoCraft Guide is a free guide site with
  * nothing for sale, so checkout rejects every product_id. Add entries here
  * (keys = product_id sent by the pricing UI) if paid products are introduced.
  */

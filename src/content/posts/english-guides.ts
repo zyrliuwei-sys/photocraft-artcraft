@@ -42,7 +42,8 @@ export function getEnglishGuideMeta(slug: EnglishGuideSlug) {
   return {
     ...ENGLISH_GUIDES[slug],
     image_caption:
-      'Official project screenshot, used to illustrate the workflow. This is not a screenshot of an independently measured test.',
+      'Project screenshot, used to illustrate the workflow. This is not a screenshot of an independently measured test.',
     created_at: '2026-11-12T08:00:00+08:00',
+    updated_at: '2026-11-27',
   };
 }

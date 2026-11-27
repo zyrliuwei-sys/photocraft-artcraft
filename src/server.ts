@@ -104,6 +104,25 @@ export default {
       // off-site protocol-relative redirect. Preserve the query string.
       return Response.redirect(reqUrl.toString(), 301);
     }
+    // This publication no longer exposes account or back-office pages.
+    // Keep the existing data/API services separate from the retired UI routes.
+    if (
+      /^\/(?:admin|settings)(?:\/|$)|^\/(?:sign-in|sign-up|forgot-password|reset-password|verify-email|auth-callback|redeem-invite)\/?$/.test(
+        reqUrl.pathname
+      )
+    ) {
+      return new Response(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Page retired</title></head><body><main><h1>Page retired</h1><p>This account page is no longer available on this guide.</p><a href="/">Return to the guide</a></main></body></html>',
+        {
+          status: 410,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'no-store',
+          },
+        }
+      );
+    }
     await ensureCloudflareEnv();
     const response = await renderWithEdgeCache(req);
     response.headers.set('X-Content-Type-Options', 'nosniff');

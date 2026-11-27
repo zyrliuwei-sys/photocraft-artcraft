@@ -1,26 +1,19 @@
-import { ArrowRight, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import {
   PHOTOCRAFT_LINKS,
   PHOTOCRAFT_STARS_LABEL,
   PHOTOCRAFT_STATS,
-  PLATFORM_DOWNLOADS,
   shotSrc,
 } from '@/config/photocraft';
 import { m } from '@/paraglide/messages.js';
-import { useDetectedPlatform } from '@/hooks/use-detected-platform';
 import { GitHubIcon } from '@/components/brand-icons';
 import { ShotFrame } from '@/components/editorial-section';
 
 import { btnPrimary, btnSecondary } from './shared';
 
 export function PhotoCraftHero() {
-  const platform = useDetectedPlatform();
-  const target = platform
-    ? PLATFORM_DOWNLOADS.find((p) => p.id === platform)
-    : undefined;
-
   return (
     <section className="relative overflow-hidden">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-14 pb-16 sm:px-6 lg:min-h-[min(calc(100dvh-4.5rem),52rem)] lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-10 lg:pb-20">
@@ -35,22 +28,10 @@ export function PhotoCraftHero() {
             {m['pc.hero.sub']()}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {/* Static WebAssembly build in public/editor — a plain anchor, not a router route. */}
-            <a href="/editor/" className={btnPrimary}>
-              {m['pc.hero.cta_editor']()}
-              <ArrowRight className="size-[18px]" />
-            </a>
-            {target ? (
-              <a href={target.primary.href} className={btnSecondary}>
-                <Download className="size-[18px]" />
-                {m['pc.hero.cta_download']()}
-              </a>
-            ) : (
-              <Link href="/download" className={btnSecondary}>
-                <Download className="size-[18px]" />
-                {m['pc.hero.cta_download']()}
-              </Link>
-            )}
+            <Link href="/download" className={btnPrimary}>
+              <Download className="size-[18px]" />
+              {m['pc.hero.cta_download']()}
+            </Link>
             <a
               href={PHOTOCRAFT_LINKS.repo}
               target="_blank"

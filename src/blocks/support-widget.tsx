@@ -5,7 +5,6 @@ import { toast } from 'sonner';
 import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
 import { apiPost } from '@/lib/api-client';
-import { currentPathWithQuery } from '@/lib/redirect';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { ImageUploader } from '@/components/image-uploader';
@@ -86,13 +85,10 @@ export function SupportWidget() {
           {!isPending && !session?.user ? (
             <div className="flex flex-col items-center gap-4 py-6 text-center">
               <p className="text-muted-foreground text-sm">
-                {m['common.support.sign_in_notice']()}
+                {m['common.support.contact_notice']()}
               </p>
-              <Link
-                href={`/sign-in?callbackUrl=${encodeURIComponent(currentPathWithQuery('/'))}`}
-                className={cn(buttonVariants())}
-              >
-                {m['common.support.sign_in']()}
+              <Link href="/contact" className={cn(buttonVariants())}>
+                {m['pc.nav.contact']()}
               </Link>
             </div>
           ) : (

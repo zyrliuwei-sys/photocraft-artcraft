@@ -91,7 +91,7 @@ function ForgotPasswordPage() {
                 </div>
                 <Field>
                   <Link
-                    href="/sign-in"
+                    href="/"
                     className="text-center text-sm underline underline-offset-4"
                   >
                     {m['common.sign.back_to_sign_in']()}
@@ -107,7 +107,7 @@ function ForgotPasswordPage() {
                 </p>
                 <Field>
                   <Link
-                    href="/sign-in"
+                    href="/"
                     className="text-center text-sm underline underline-offset-4"
                   >
                     {m['common.sign.back_to_sign_in']()}
@@ -149,10 +149,7 @@ function ForgotPasswordPage() {
                       )}
                     </form.Subscribe>
                     <FieldDescription className="text-center">
-                      <Link
-                        href="/sign-in"
-                        className="underline underline-offset-4"
-                      >
+                      <Link href="/" className="underline underline-offset-4">
                         {m['common.sign.back_to_sign_in']()}
                       </Link>
                     </FieldDescription>

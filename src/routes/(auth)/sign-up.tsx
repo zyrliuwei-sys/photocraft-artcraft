@@ -154,7 +154,7 @@ function SignUpPage() {
         } else {
           // Hard navigation so the destination reloads with a fresh session
           // cookie — a client push would let the guard read a stale (logged-out)
-          // session store and bounce straight back to /sign-in.
+          // session store and bounce straight back to the retired login page.
           navigatingRef.current = true;
           window.location.assign(localizeHref(afterLoginUrl));
         }
@@ -320,7 +320,7 @@ function SignUpPage() {
                         <FieldDescription className="text-center">
                           {m['common.sign.already_have_account']()}{' '}
                           <Link
-                            href={`/sign-in${switchQuery}`}
+                            href={'/'}
                             className="underline underline-offset-4"
                           >
                             {m['common.sign.sign_in_title']()}

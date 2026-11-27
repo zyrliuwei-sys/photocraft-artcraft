@@ -96,7 +96,7 @@ function VerifyEmailPage() {
   // If user lands here without context, send to sign-in.
   useEffect(() => {
     if (paramsReady && !email && !callbackUrl) {
-      router.replace('/sign-in');
+      router.replace('/');
     }
   }, [paramsReady, email, callbackUrl, router]);
 
@@ -108,7 +108,7 @@ function VerifyEmailPage() {
   const signInPath = useMemo(() => {
     const query = new URLSearchParams();
     query.set('callbackUrl', nextUrl || '/');
-    return `/sign-in?${query.toString()}`;
+    return '/';
   }, [nextUrl]);
 
   const hardNavigateToNextUrl = () => {

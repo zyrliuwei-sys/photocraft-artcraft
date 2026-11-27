@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, redirect } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
+import { SITE_AUTHOR } from '@/config/editorial';
 import { isEnglishOnlyPath } from '@/config/english-content';
 import { m } from '@/paraglide/messages.js';
 import {
@@ -86,17 +87,21 @@ export const Route = createFileRoute('/blog/$slug')({
             '@context': 'https://schema.org',
             '@graph': [
               {
-                '@type': 'BlogPosting',
+                '@type': 'Article',
                 headline: post.title,
                 description: post.description,
                 datePublished: post.createdAt,
+                dateModified: post.updatedAt ?? post.createdAt,
                 inLanguage: locale,
                 mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
                 url: canonical,
                 ...(image ? { image: [image] } : {}),
-                ...(post.authorName
-                  ? { author: { '@type': 'Person', name: post.authorName } }
-                  : {}),
+                author: {
+                  '@type': 'Person',
+                  '@id': urlFor(SITE_AUTHOR.href),
+                  name: SITE_AUTHOR.name,
+                  url: urlFor(SITE_AUTHOR.href),
+                },
                 publisher: {
                   '@type': 'Organization',
                   name: envConfigs.app_name,

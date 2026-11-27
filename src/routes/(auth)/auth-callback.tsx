@@ -59,11 +59,7 @@ function AuthCallbackPage() {
     // Signing in is what produces the token — bounce and come back.
     if (!session?.user) {
       handledRef.current = true;
-      window.location.replace(
-        localizeHref(
-          `/sign-in?redirect=${encodeURIComponent(target as string)}`
-        )
-      );
+      window.location.replace(localizeHref('/'));
       return;
     }
 

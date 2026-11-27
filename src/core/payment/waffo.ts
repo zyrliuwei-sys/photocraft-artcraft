@@ -28,7 +28,7 @@ export interface WaffoConfigs extends PaymentConfigs {
   webhookPublicKey?: string; // optional override of the built-in Waffo keys
 }
 
-// Official Waffo webhook public keys (embedded in @waffo/pancake-ts)
+// Waffo webhook public keys (embedded in @waffo/pancake-ts)
 const WAFFO_WEBHOOK_TEST_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZG
 b1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/

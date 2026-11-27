@@ -29,7 +29,7 @@ function RedeemInvitePage() {
   useEffect(() => {
     if (isPending) return;
     if (!session?.user) {
-      router.push('/sign-in');
+      router.push('/');
       return;
     }
     let cancelled = false;
@@ -91,7 +91,7 @@ function RedeemInvitePage() {
 
   async function handleSignOut() {
     await signOut();
-    router.push('/sign-in');
+    router.push('/');
   }
 
   if (isPending || checking) {

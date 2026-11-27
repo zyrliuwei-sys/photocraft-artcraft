@@ -6,7 +6,7 @@
   "vars": {
     "DATABASE_PROVIDER": "d1",
     "VITE_APP_URL": "https://photocraftartcraft.com",
-    "VITE_APP_NAME": "PhotoCraft ArtCraft AI",
+    "VITE_APP_NAME": "PhotoCraft Guide",
     "VITE_APP_DESCRIPTION": "Download PhotoCraft, the free open-source Photoshop alternative from ArtCraft, rebuilt in Rust. Install guides, PhotoCraft vs Photoshop comparison and hands-on review.",
     "VITE_APP_LOGO": "/logo.svg",
     "VITE_DEFAULT_LOCALE": "en"

@@ -2,10 +2,12 @@ import { MDXProvider } from '@mdx-js/react';
 import { ArrowLeft, ArrowRight, Calendar } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { SITE_AUTHOR } from '@/config/editorial';
 import { m } from '@/paraglide/messages.js';
 import type { Locale } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { ArticleDetails } from '@/components/article-details';
 import { MarkdownContent } from '@/components/markdown-content';
 import { mdxComponents } from '@/components/mdx-components';
 import {
@@ -13,7 +15,7 @@ import {
   loadLocalPost,
   type BlogPostDetail,
 } from '@/content/posts';
-import { getGuideMeta, getGuideSlugs } from '@/content/posts/guides';
+import { getGuideMeta, getReadNextSlugs } from '@/content/posts/guides';
 
 export function BlogPost({
   locale,
@@ -52,22 +54,30 @@ export function BlogPost({
                 <Calendar className="size-4" />
                 {formatPostDate(post.createdAt, locale)}
               </span>
-              {(post.authorName || post.authorImage) && (
-                <span className="inline-flex items-center gap-2">
-                  {post.authorImage && (
-                    <img
-                      src={post.authorImage}
-                      alt={post.authorName || ''}
-                      width={20}
-                      height={20}
-                      className="size-5 rounded-full object-cover"
-                    />
-                  )}
-                  {post.authorName}
-                </span>
-              )}
+              <Link
+                href={SITE_AUTHOR.href}
+                className="underline underline-offset-4"
+              >
+                {SITE_AUTHOR.name}
+              </Link>
             </div>
           </header>
+
+          <ArticleDetails
+            testsRunOn={post.testsRunOn}
+            appVersion={post.appVersion}
+            lastUpdated={
+              post.updatedAt
+                ? formatPostDate(post.updatedAt, locale)
+                : undefined
+            }
+            labels={{
+              title: m['guides.article_details'](),
+              testsRunOn: m['guides.tests_run_on'](),
+              appVersion: m['guides.app_version'](),
+              lastUpdated: m['guides.last_updated'](),
+            }}
+          />
 
           {post.image && (
             <figure className="mb-8">
@@ -107,21 +117,19 @@ export function BlogPost({
               {m['guides.related']()}
             </h2>
             <ul className="divide-border mt-4 divide-y">
-              {getGuideSlugs(locale)
-                .filter((slug) => slug !== post.slug)
-                .map((slug) => (
-                  <li key={slug}>
-                    <Link
-                      href={`/blog/${slug}`}
-                      className="group flex items-center justify-between gap-4 py-4 text-sm font-medium"
-                    >
-                      <span className="group-hover:underline">
-                        {getGuideMeta(slug, locale).title}
-                      </span>
-                      <ArrowRight className="size-4 shrink-0" />
-                    </Link>
-                  </li>
-                ))}
+              {getReadNextSlugs(post.slug).map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={`/blog/${slug}`}
+                    className="group flex items-center justify-between gap-4 py-4 text-sm font-medium"
+                  >
+                    <span className="group-hover:underline">
+                      {getGuideMeta(slug, locale).title}
+                    </span>
+                    <ArrowRight className="size-4 shrink-0" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </aside>
           <section className="bg-secondary mt-8 rounded-[var(--radius)] p-6 sm:p-8">

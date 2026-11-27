@@ -62,6 +62,9 @@ export const getBlogPostFn = createServerFn()
           description: row.description || '',
           image: row.image || undefined,
           createdAt: new Date(row.createdAt).toISOString(),
+          updatedAt: row.updatedAt
+            ? new Date(row.updatedAt).toISOString()
+            : undefined,
           authorName: row.authorName || undefined,
           authorImage: row.authorImage || undefined,
           source: 'db',
@@ -83,6 +86,9 @@ export const getBlogPostFn = createServerFn()
       imageAlt: meta.image_alt,
       imageCaption: meta.image_caption,
       createdAt: new Date(meta.created_at).toISOString(),
+      updatedAt: meta.updated_at,
+      appVersion: meta.app_version,
+      testsRunOn: meta.tests_run_on,
       authorName: meta.author_name,
       authorImage: meta.author_image,
       source: 'local',

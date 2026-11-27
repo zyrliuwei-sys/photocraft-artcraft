@@ -61,7 +61,7 @@ function ResetPasswordPage() {
           setError(result.error.message || 'Reset failed');
         } else {
           setSuccess(true);
-          setTimeout(() => router.push('/sign-in'), 1500);
+          setTimeout(() => router.push('/'), 1500);
         }
       } catch (err: any) {
         setError(err.message || 'Reset failed');
@@ -108,7 +108,7 @@ function ResetPasswordPage() {
                 </p>
                 <Field>
                   <Link
-                    href="/sign-in"
+                    href="/"
                     className="text-center text-sm underline underline-offset-4"
                   >
                     {m['common.sign.back_to_sign_in']()}
@@ -165,10 +165,7 @@ function ResetPasswordPage() {
                       )}
                     </form.Subscribe>
                     <FieldDescription className="text-center">
-                      <Link
-                        href="/sign-in"
-                        className="underline underline-offset-4"
-                      >
+                      <Link href="/" className="underline underline-offset-4">
                         {m['common.sign.back_to_sign_in']()}
                       </Link>
                     </FieldDescription>
