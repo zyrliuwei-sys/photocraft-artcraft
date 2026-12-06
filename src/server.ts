@@ -107,7 +107,7 @@ export default {
     // This publication no longer exposes account or back-office pages.
     // Keep the existing data/API services separate from the retired UI routes.
     if (
-      /^\/(?:admin|settings)(?:\/|$)|^\/(?:sign-in|sign-up|forgot-password|reset-password|verify-email|auth-callback|redeem-invite)\/?$/.test(
+      /^\/settings(?:\/|$)|^\/(?:sign-up|forgot-password|reset-password|verify-email|auth-callback|redeem-invite)\/?$/.test(
         reqUrl.pathname
       )
     ) {

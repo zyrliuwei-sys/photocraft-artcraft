@@ -44,6 +44,10 @@ export function Footer() {
         { label: m['pc.nav.contact'](), href: '/contact' },
         { label: m['landing.footer.privacy'](), href: '/privacy-policy' },
         { label: m['landing.footer.terms'](), href: '/terms-of-service' },
+        {
+          label: m['pc.footer.admin_sign_in'](),
+          href: '/sign-in?callbackUrl=%2Fadmin',
+        },
       ],
     },
   ];

@@ -1344,5 +1344,6 @@
   "guides.testing.date": "Test date",
   "guides.testing.tested": "What was tested",
   "guides.testing.not_tested": "What was not tested",
-  "pc.footer.featured": "Featured on"
+  "pc.footer.featured": "Featured on",
+  "pc.footer.admin_sign_in": "管理员登录"
 }

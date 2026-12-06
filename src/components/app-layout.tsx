@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import { useSession } from '@/core/auth/client';
-import { useRouter } from '@/core/i18n/navigation';
+import { usePathname, useRouter } from '@/core/i18n/navigation';
 import { apiGet } from '@/lib/api-client';
 import { useUserPermissions } from '@/hooks/use-user-permissions';
 import { AppSidebar, type NavItem } from '@/components/app-sidebar';
@@ -39,6 +39,7 @@ export function AppLayout({
 }) {
   const { data: session, isPending } = useSession();
   const router = useRouter();
+  const pathname = usePathname();
   // Do not repeat a redirect while this layout is leaving the page.
   const redirectingRef = useRef(false);
 
@@ -74,7 +75,9 @@ export function AppLayout({
     if (!session?.user) {
       if (redirectingRef.current) return;
       redirectingRef.current = true;
-      router.push('/');
+      // Send visitors to sign-in and bring them back here afterwards.
+      const callbackUrl = `${pathname}${window.location.search}`;
+      router.push(`/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}`);
       return;
     }
 
@@ -104,6 +107,7 @@ export function AppLayout({
     isPending,
     session,
     router,
+    pathname,
     requirePermission,
     unauthorizedRedirect,
     userInfoQuery.isPending,
