@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -24,12 +24,15 @@ export function SiteHeader({
   logoAlt,
   cta,
   repository,
+  actions,
   labels,
 }: {
   navLinks?: NavLink[];
   logoAlt: string;
   cta?: { href: string; label: string };
   repository?: { href: string; label: string };
+  /** Extra controls (e.g. sign-in / user menu) shown before the CTA. */
+  actions?: ReactNode;
   labels: { navigation: string; openMenu: string; closeMenu: string };
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -103,6 +106,7 @@ export function SiteHeader({
               <span className="hidden sm:inline">{repository.label}</span>
             </a>
           )}
+          {actions}
           {cta && (
             <Link
               href={cta.href}

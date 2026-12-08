@@ -2,6 +2,8 @@ import { PHOTOCRAFT_LINKS } from '@/config/photocraft';
 import { m } from '@/paraglide/messages.js';
 import { SiteHeader } from '@/components/site-header';
 
+import { HeaderAuth } from './header-auth';
+
 export function Header() {
   return (
     <SiteHeader
@@ -14,6 +16,7 @@ export function Header() {
       ]}
       logoAlt={m['pc.logo_alt']()}
       cta={{ href: '/download', label: m['pc.nav.download']() }}
+      actions={<HeaderAuth />}
       repository={{
         href: PHOTOCRAFT_LINKS.repo,
         label: m['pc.footer.github'](),
